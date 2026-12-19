@@ -8,3 +8,5 @@ android/capacitor-cordova-android-plugins/build/
 *.aab
 bonus.db
 __pycache__/
+android_backup/
+tall*
