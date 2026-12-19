@@ -5,29 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BONUS UZ</title>
 <style>
-body {
- background:#211747;
- color:white;
- font-family:Arial;
- text-align:center;
- padding:25px;
-}
-.card {
- background:#38265d;
- padding:25px;
- border-radius:20px;
- margin-top:25px;
-}
-button {
- width:100%;
- padding:16px;
- margin:10px 0;
- border:0;
- border-radius:12px;
- background:#f6d76b;
- font-size:17px;
- font-weight:bold;
-}
+body{background:#211747;color:white;font-family:Arial;text-align:center;padding:20px}
+.card{background:#38265d;padding:22px;border-radius:20px;margin-top:20px}
+button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:12px;background:#f6d76b;font-size:17px;font-weight:bold}
+#message{color:#f6d76b;margin-top:20px}
 </style>
 </head>
 <body>
@@ -35,12 +16,46 @@ button {
 <p>Xush kelibsiz!</p>
 <div class="card">
 <h2>Hisobingiz</h2>
-<h1>0 bonus</h1>
-<button>📱 Telefon orqali kirish</button>
-<button>🔵 Google orqali kirish</button>
-<button>💰 Pul ishlash</button>
-<button>👤 Shaxsiy kabinet</button>
-<button>🎁 Bonuslar</button>
+<h1 id="balance">0 bonus</h1>
+<button id="phone">📱 Telefon orqali kirish</button>
+<button id="google">🔵 Google orqali kirish</button>
+<button id="earn">💰 Pul ishlash</button>
+<button id="profile">👤 Shaxsiy kabinet</button>
+<button id="bonuses">🎁 Bonuslar</button>
+<p id="message">Bonus Uz xizmatiga xush kelibsiz!</p>
 </div>
+<script>
+let balance=Number(localStorage.getItem("bonus")||0);
+let phone=localStorage.getItem("phone")||"";
+const msg=document.getElementById("message");
+
+function update(){
+ document.getElementById("balance").textContent=balance+" bonus";
+ localStorage.setItem("bonus",balance);
+}
+document.getElementById("phone").onclick=()=>{
+ let p=prompt("Telefon raqamingizni kiriting:");
+ if(p){
+  phone=p;
+  localStorage.setItem("phone",phone);
+  msg.textContent="Telefon raqami saqlandi: "+phone;
+ }
+};
+document.getElementById("google").onclick=()=>{
+ msg.textContent="Google orqali kirish uchun Firebase ulash kerak.";
+};
+document.getElementById("earn").onclick=()=>{
+ balance+=10;
+ update();
+ msg.textContent="Tabriklaymiz! 10 bonus qo‘shildi.";
+};
+document.getElementById("profile").onclick=()=>{
+ msg.textContent=phone?"Telefon: "+phone+" | Balans: "+balance:"Avval telefon orqali kiring.";
+};
+document.getElementById("bonuses").onclick=()=>{
+ msg.textContent="Sizda "+balance+" bonus mavjud.";
+};
+update();
+</script>
 </body>
 </html>
